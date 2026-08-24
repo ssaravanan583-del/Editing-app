@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-stroke;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    @apply bg-void text-ink font-sans antialiased overflow-hidden;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2c34;
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #34363f;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    background: transparent;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-stroke rounded-lg shadow-panel;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md text-[13px] font-medium
+      transition-colors duration-100 select-none disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply btn text-ink-muted hover:text-ink hover:bg-elevated px-2.5 py-1.5;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-void font-semibold hover:shadow-glow px-4 py-1.5;
+  }
+  .btn-outline {
+    @apply btn border border-stroke text-ink hover:bg-elevated px-3 py-1.5;
+  }
+  .label-eyebrow {
+    @apply text-[10.5px] uppercase tracking-[0.12em] text-ink-faint font-medium;
+  }
+}
